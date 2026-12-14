@@ -53,7 +53,7 @@ export default function Home() {
         </header>
 
         <div className="hero-body wrap">
-          <p className="pill rise"><span>Live</span>Autos and bikes, now in Vijayawada</p>
+          <p className="pill rise"><span>Live</span>Autos and bikes, now in Eluru</p>
           <h1 className="hero-title rise" style={{ animationDelay: '.1s' }}>
             Everything about your ride,{' '}
             <span className="hl">in the palm of your hand.
@@ -139,7 +139,7 @@ export default function Home() {
           <span className="veh-speed" />
           <AutoSide className="veh-body" />
         </div>
-        <p>On the road now · Vijayawada</p>
+        <p>On the road now · Eluru</p>
       </section>
 
       <section id="rides" className="rides">

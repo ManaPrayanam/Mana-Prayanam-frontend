@@ -14,11 +14,15 @@
   --pad: clamp(20px, 5vw, 72px);
   font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
   color: var(--ink);
-  background: var(--green-soft);
   -webkit-font-smoothing: antialiased;
 }
 * { box-sizing: border-box; }
-body { margin: 0; }
+/* No rubber-band bounce past the top or bottom, and no sideways drift. */
+html, body { overscroll-behavior: none; overflow-x: clip; }
+/* If a browser still bounces (older iOS Safari), the edge shows the footer colour, not a light gap. */
+html { background: var(--ink); }
+body { margin: 0; min-height: 100%; }
+.page, .login { background: var(--green-soft); }
 img { max-width: 100%; }
 a { color: var(--green); }
 a:hover { color: #0E6630; }
@@ -52,7 +56,7 @@ section h2 { font-weight: 800; font-size: clamp(38px, 4.4vw, 64px); letter-spaci
 .rise { animation: rise 1s cubic-bezier(.2, .7, .2, 1) both; }
 .draw { stroke-dasharray: 1; animation: draw 2.2s ease-out .3s both; }
 .spin { animation: spin 3s linear infinite; }
-.reveal { opacity: 0; transform: translateY(40px) scale(.97); transition: opacity .9s cubic-bezier(.2, .7, .2, 1), transform .9s cubic-bezier(.2, .7, .2, 1); }
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity .6s ease-out, transform .6s cubic-bezier(.2, .7, .2, 1); }
 .reveal.is-in { opacity: 1; transform: none; }
 .lift { transition: transform .4s cubic-bezier(.2, .7, .2, 1), box-shadow .4s; }
 .lift:hover { transform: perspective(900px) rotateX(7deg) translateY(-12px); box-shadow: 0 50px 70px -36px rgba(22, 36, 27, .5); }
