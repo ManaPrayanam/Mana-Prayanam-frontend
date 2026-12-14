@@ -10,7 +10,7 @@ const DRIVE_MS = 2600;
  * text line; each letter appears only once the whole auto has passed it (M first, then a,
  * and so on). After the last letter the auto fades away. Plays on load and again on hover.
  */
-export default function Brand({ dark = false }: { dark?: boolean }) {
+export default function Brand({ dark = false, animate = true }: { dark?: boolean; animate?: boolean }) {
   const textRef = useRef<HTMLSpanElement>(null);
   const autoRef = useRef<HTMLImageElement>(null);
   const [layout, setLayout] = useState<{ w: number; base: number; delays: number[] } | null>(null);
@@ -44,6 +44,16 @@ export default function Brand({ dark = false }: { dark?: boolean }) {
     '--w': `${layout?.w ?? 0}px`,
     '--base': `${layout?.base ?? 4}px`,
   } as CSSProperties;
+
+  // Without the drive (used in the footer): just the logo and the name.
+  if (!animate) {
+    return (
+      <span className={`brand-name${dark ? ' brand-name-dark' : ''}`}>
+        <img className="brand-logo" src={logoMark} alt="" width={44} height={44} />
+        <span className="brand-text">{NAME}</span>
+      </span>
+    );
+  }
 
   return (
     <span className={`brand-name${dark ? ' brand-name-dark' : ''}`} onMouseEnter={() => setRun((r) => r + 1)} style={style}>

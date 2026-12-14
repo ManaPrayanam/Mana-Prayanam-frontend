@@ -1,17 +1,14 @@
 import { useLayoutEffect, type ReactNode } from 'react';
 import { FONTS, type FontRole } from './fonts';
+import { fontsHref } from './fontsHref';
 
 const LINK_ID = 'mp-fonts';
 
-/** The Google Fonts stylesheet URL for every font in FONTS (each family loaded once). */
-export function fontsHref() {
-  const families = Array.from(new Set(Object.values(FONTS).map((f) => f.google)));
-  return `https://fonts.googleapis.com/css2?${families.map((f) => `family=${f}`).join('&')}&display=swap`;
-}
 
 /**
- * Global font switch. Loads the fonts named in src/theme/fonts.ts and exposes each role as a
- * CSS variable (--font-body, --font-display, --font-telugu, --font-plate) that styles.css uses.
+ * Global font switch. The fonts in src/theme/fonts.ts are written into index.html at build
+ * time (see vite.config.ts); this keeps the CSS variables (--font-body, --font-display,
+ * --font-telugu, --font-plate) in step while the app runs, e.g. after a hot reload.
  */
 export default function FontProvider({ children }: { children: ReactNode }) {
   useLayoutEffect(() => {

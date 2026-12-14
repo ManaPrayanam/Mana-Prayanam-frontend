@@ -227,7 +227,7 @@ export default function Home() {
 
       <footer className="footer">
         <div className="wrap-narrow footer-row">
-          <p className="footer-brand"><Brand dark /><span className="te" lang="te">మన ప్రయాణం</span></p>
+          <p className="footer-brand"><Brand dark animate={false} /><span className="te" lang="te">మన ప్రయాణం</span></p>
           <nav aria-label="Legal">
             <a href="#">Privacy policy</a><a href="#">Terms</a><a href="#">Delete account</a><a href="#">Support</a><Link to="/login">Log in</Link>
           </nav>

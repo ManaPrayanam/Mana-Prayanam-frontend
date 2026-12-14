@@ -7,6 +7,17 @@
     <meta name="description" content="Book an auto or a bike in seconds. See the fare first, watch your driver come to you live, and pay in cash or UPI." />
     <meta name="theme-color" content="#16241B" />
     <link rel="icon" type="image/png" href="/favicon.png" />
+    <script>
+      // Hold the page for a moment until the fonts are in, so nothing jumps when they arrive.
+      (function () {
+        var d = document.documentElement;
+        if (!document.fonts) return;
+        d.classList.add('fonts-loading');
+        var done = function () { d.classList.remove('fonts-loading'); };
+        document.fonts.ready.then(done);
+        setTimeout(done, 1200);
+      })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   </head>
