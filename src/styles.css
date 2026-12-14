@@ -12,7 +12,12 @@
   --text-2: #3D4C42;
   --text-3: #55645A;
   --pad: clamp(20px, 5vw, 72px);
-  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  /* Font roles: set in src/theme/fonts.ts by <FontProvider>. These are only the fallbacks. */
+  --font-body: system-ui, sans-serif;
+  --font-display: var(--font-body);
+  --font-telugu: sans-serif;
+  --font-plate: "Arial Narrow", sans-serif;
+  font-family: var(--font-body);
   color: var(--ink);
   -webkit-font-smoothing: antialiased;
 }
@@ -31,8 +36,10 @@ h1, h2, h3, p { margin: 0; }
 .wrap { max-width: 1440px; margin: 0 auto; padding-left: var(--pad); padding-right: var(--pad); }
 .wrap-narrow { max-width: 1296px; margin: 0 auto; }
 .center { text-align: center; }
-.te { font-family: 'Anek Telugu', sans-serif; }
-section h2 { font-weight: 800; font-size: clamp(38px, 4.4vw, 64px); letter-spacing: -0.04em; line-height: 1; }
+h1, h2, h3, .brand-text { font-family: var(--font-display); }
+.te { font-family: var(--font-telugu); }
+button, input, select, textarea { font: inherit; }
+section h2 { font-weight: 800; font-size: clamp(38px, 4.4vw, 64px); letter-spacing: -0.025em; line-height: 1.05; }
 
 /* ---------- motion ---------- */
 @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
@@ -89,23 +96,24 @@ section h2 { font-weight: 800; font-size: clamp(38px, 4.4vw, 64px); letter-spaci
 .brand:hover { color: var(--ink); }
 .brand-name { display: inline-flex; align-items: center; gap: 10px; }
 .brand-logo { width: 44px; height: 44px; flex: none; }
-.brand-track { position: relative; display: inline-block; padding: 6px 0; }
-.brand-text { display: inline-block; white-space: nowrap; font-family: 'Pixelify Sans', monospace; font-weight: 700; font-size: 26px; line-height: 1; letter-spacing: .01em; color: var(--ink); }
+.brand-track { position: relative; display: inline-block; }
+.brand-text { display: inline-block; white-space: nowrap; font-weight: 800; font-size: 24px; line-height: 1.2; letter-spacing: -0.03em; color: var(--ink); }
 .brand-name-dark .brand-text { color: #fff; font-size: 20px; }
 .brand-name-dark .brand-logo { width: 34px; height: 34px; }
-.brand-letter { display: inline-block; opacity: 0; transform: translateY(6px) scale(.6); animation: letterIn .28s cubic-bezier(.2, .9, .3, 1.4) forwards; }
-.brand-auto { position: absolute; left: 0; bottom: -4px; width: 46px; height: auto; pointer-events: none; animation: brandDrive var(--drive) linear forwards, brandFade .5s ease-out var(--drive) forwards; }
-.brand-name-dark .brand-auto { width: 38px; }
+.brand-letter { display: inline-block; opacity: 0; transform: translateY(4px) scale(.7); animation: letterIn .25s cubic-bezier(.2, .9, .3, 1.3) forwards; }
+/* The auto's wheels sit on the text baseline (--base is measured in Brand.tsx). */
+.brand-auto { position: absolute; left: 0; bottom: var(--base, 4px); width: 44px; height: auto; pointer-events: none; transform: translateX(-100%); animation: brandDrive var(--drive) linear forwards, brandFade .45s ease-out var(--drive) forwards; }
+.brand-name-dark .brand-auto { width: 36px; }
 @keyframes letterIn { to { opacity: 1; transform: none; } }
-@keyframes brandDrive { from { transform: translateX(-100%); } to { transform: translateX(calc(var(--w) - 100%)); } }
-@keyframes brandFade { to { opacity: 0; transform: translateX(calc(var(--w) - 100%)); } }
+@keyframes brandDrive { from { transform: translateX(-100%); } to { transform: translateX(var(--w)); } }
+@keyframes brandFade { from { opacity: 1; transform: translateX(var(--w)); } to { opacity: 0; transform: translateX(var(--w)); } }
 .nav-links { display: flex; flex-wrap: wrap; gap: 8px 28px; align-items: center; font-weight: 600; font-size: 15px; background: rgba(255, 255, 255, .6); backdrop-filter: blur(12px); padding: 8px 8px 8px 24px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .9); }
 .nav-links > a:not(.btn-outline):not(.btn-dark) { color: var(--ink); text-decoration: none; }
 
 .hero-body { position: relative; padding-top: 36px; padding-bottom: 110px; text-align: center; }
 .pill { display: inline-flex; align-items: center; gap: 10px; background: #fff; padding: 8px 16px 8px 8px; border-radius: 999px; font-weight: 700; font-size: 14px; box-shadow: 0 8px 24px -12px rgba(22, 36, 27, .35); }
 .pill span { background: var(--green); color: #fff; padding: 4px 10px; border-radius: 999px; }
-.hero-title { margin: 24px auto 0; max-width: 1180px; font-weight: 800; font-size: clamp(44px, 5.6vw, 88px); line-height: 1; letter-spacing: -0.04em; }
+.hero-title { margin: 24px auto 0; max-width: 1180px; font-weight: 800; font-size: clamp(44px, 5.6vw, 88px); line-height: 1.04; letter-spacing: -0.03em; }
 .hl { position: relative; color: var(--green); white-space: nowrap; }
 .hl svg { position: absolute; left: 0; right: 0; bottom: -14px; width: 100%; height: 20px; }
 .hl path { stroke: var(--gold); stroke-width: 7; fill: none; stroke-linecap: round; animation-delay: .9s; }
@@ -228,7 +236,7 @@ section h2 { font-weight: 800; font-size: clamp(38px, 4.4vw, 64px); letter-spaci
 .ride-foot { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; }
 .ride-foot p { margin-top: 4px; font-size: 17px; font-weight: 600; }
 .ride-bike .ride-foot p { color: #C9D3CC; }
-.ride-foot .ride-name { margin: 0; font-weight: 800; font-size: 44px; letter-spacing: -0.03em; color: inherit; }
+.ride-foot .ride-name { margin: 0; font-weight: 800; font-size: 44px; letter-spacing: -0.02em; color: inherit; }
 .fare { font-weight: 800; font-size: 17px; padding: 10px 16px; border-radius: 999px; white-space: nowrap; }
 .ride-auto .fare { background: var(--ink); color: var(--gold); }
 .ride-bike .fare { background: var(--gold); color: var(--ink); }
@@ -258,7 +266,7 @@ section h2 { font-weight: 800; font-size: clamp(38px, 4.4vw, 64px); letter-spaci
 .plate-inner:hover { animation: idle .14s linear infinite; }
 .plate-shine { position: absolute; top: 0; bottom: 0; left: -30%; width: 22%; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .55), transparent); animation: shine 5s ease-in-out infinite; pointer-events: none; z-index: 2; }
 .plate-ind { flex: 0 0 84px; background: #1E4FA8; color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 24px 0; }
-.plate-ind span, .plate-tag, .plate h2, .key { font-family: 'Saira Condensed', sans-serif; }
+.plate-ind span, .plate-tag, .plate h2, .key { font-family: var(--font-plate); }
 .plate-ind span { font-weight: 800; font-size: 24px; letter-spacing: .08em; }
 .plate-body { flex: 1 1 560px; min-width: 0; padding: 40px clamp(24px, 4vw, 56px); display: flex; flex-wrap: wrap; gap: 32px; align-items: center; justify-content: space-between; position: relative; }
 .bolt { position: absolute; width: 20px; height: 20px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #F7F7F7, #8C8C8C); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .35), 0 2px 3px rgba(0, 0, 0, .3); display: flex; align-items: center; justify-content: center; opacity: 0; }
@@ -286,7 +294,7 @@ section h2 { font-weight: 800; font-size: clamp(38px, 4.4vw, 64px); letter-spaci
 
 /* ---------- get the app ---------- */
 .get { padding: 72px var(--pad) 120px; }
-.get .get-title { font-size: clamp(48px, 7vw, 120px); letter-spacing: -0.05em; line-height: .95; }
+.get .get-title { font-size: clamp(48px, 7vw, 120px); letter-spacing: -0.035em; line-height: 1; }
 .get-title span { color: var(--green); }
 .get-sub { margin: 24px 0 36px; font-size: 19px; color: var(--text-2); font-weight: 500; }
 .get-login { margin-top: 28px; font-size: 16px; font-weight: 600; color: var(--text-2); }
@@ -304,7 +312,7 @@ section h2 { font-weight: 800; font-size: clamp(38px, 4.4vw, 64px); letter-spaci
 .login { min-height: 100vh; display: flex; flex-direction: column; }
 .login-main { flex: 1; display: flex; align-items: center; justify-content: center; padding: 40px var(--pad) 80px; }
 .login-card { width: 100%; max-width: 460px; background: #fff; border-radius: 28px; padding: 40px; box-shadow: 0 40px 80px -40px rgba(22, 36, 27, .45); }
-.login-card h1 { font-weight: 800; font-size: 34px; letter-spacing: -0.03em; }
+.login-card h1 { font-weight: 800; font-size: 34px; letter-spacing: -0.02em; }
 .login-card > p { margin-top: 10px; font-size: 16px; line-height: 1.6; color: var(--text-2); font-weight: 500; }
 .login-card .btn-dark { display: inline-block; margin-top: 28px; padding: 14px 24px; font-weight: 700; }
 
@@ -316,7 +324,12 @@ section h2 { font-weight: 800; font-size: clamp(38px, 4.4vw, 64px); letter-spaci
   .shift-r, .shift-l { margin: 0; }
   .side-auto { width: 150px; left: 0; }
   .side-bike { width: 130px; right: 0; }
-  .hl { white-space: normal; }
+  .hl { white-space: normal; text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 5px; text-underline-offset: 10px; }
+  .hl svg { display: none; }
+}
+@media (max-width: 700px) {
+  .nav-links > a:not(.btn-outline):not(.btn-dark) { display: none; }
+  .nav-links { padding: 6px; gap: 8px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
