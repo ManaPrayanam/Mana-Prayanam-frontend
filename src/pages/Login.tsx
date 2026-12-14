@@ -1,12 +1,13 @@
 import { Link } from 'react-router-dom';
-import { LogoMark, StoreButtons } from '../components/Icons';
+import Brand from '../components/Brand';
+import { StoreButtons } from '../components/Icons';
 
 /** Web log in for drivers and the admin team. Sign-in arrives with the admin panel. */
 export default function Login() {
   return (
     <div className="login">
       <header className="nav wrap">
-        <Link className="brand" to="/"><span className="brand-mark"><LogoMark /></span>Mana Prayanam</Link>
+        <Link className="brand" to="/"><Brand /></Link>
         <Link className="btn-outline" to="/">Back to home</Link>
       </header>
       <main className="login-main">

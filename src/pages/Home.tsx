@@ -5,7 +5,8 @@ import bikeImg from '../assets/bike-3d.png';
 import bikeSide from '../assets/bike-side.png';
 import AutoSide from '../components/AutoSide';
 import PhoneDemo from '../components/PhoneDemo';
-import { LogoMark, StoreButtons } from '../components/Icons';
+import Brand from '../components/Brand';
+import { StoreButtons } from '../components/Icons';
 import { useReveal } from '../components/useReveal';
 
 const TICKER = ['Autos', 'Bikes', 'Live tracking', 'Ride code', 'Cash or UPI'];
@@ -41,7 +42,7 @@ export default function Home() {
         <div className="ring ring-b" aria-hidden="true" />
 
         <header className="nav wrap">
-          <a className="brand" href="/"><span className="brand-mark"><LogoMark /></span>Mana Prayanam</a>
+          <a className="brand" href="/"><Brand /></a>
           <nav aria-label="Main" className="nav-links">
             <a href="#how">How it works</a>
             <a href="#rides">Rides</a>
@@ -226,7 +227,7 @@ export default function Home() {
 
       <footer className="footer">
         <div className="wrap-narrow footer-row">
-          <p><b>Mana Prayanam</b><span className="te" lang="te">మన ప్రయాణం</span></p>
+          <p className="footer-brand"><Brand dark /><span className="te" lang="te">మన ప్రయాణం</span></p>
           <nav aria-label="Legal">
             <a href="#">Privacy policy</a><a href="#">Terms</a><a href="#">Delete account</a><a href="#">Support</a><Link to="/login">Log in</Link>
           </nav>
