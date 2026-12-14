@@ -8,12 +8,14 @@ import PhoneDemo from '../components/PhoneDemo';
 import Brand from '../components/Brand';
 import { StoreButtons } from '../components/Icons';
 import { useReveal } from '../components/useReveal';
+import { useCleanAnchors } from '../components/useCleanAnchors';
 
 const TICKER = ['Autos', 'Bikes', 'Live tracking', 'Ride code', 'Cash or UPI'];
 const HEADLINE = 'Own an auto or a bike? Drive with us.'.split(' ');
 
 export default function Home() {
   useReveal();
+  useCleanAnchors();
   const phoneRef = useRef<HTMLDivElement>(null);
   const raf = useRef(0);
 
