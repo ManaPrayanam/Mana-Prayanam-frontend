@@ -182,7 +182,7 @@ section h2 { font-weight: 800; font-size: clamp(38px, 4.4vw, 64px); letter-spaci
 .road p { position: absolute; right: var(--pad); bottom: 34px; z-index: 1; color: #EAF2EC; font-weight: 800; font-size: 14px; letter-spacing: .14em; text-transform: uppercase; opacity: .45; }
 
 .veh { position: absolute; left: 0; z-index: 2; will-change: transform; }
-.veh-body { display: block; height: auto; animation: suspension .32s ease-in-out infinite alternate; }
+.veh-body { display: block; width: 100%; height: auto; animation: suspension .32s ease-in-out infinite alternate; }
 .veh-shadow { position: absolute; left: 8%; right: 8%; bottom: -6px; height: 14px; border-radius: 50%; background: rgba(0, 0, 0, .45); filter: blur(5px); }
 .veh-speed { position: absolute; top: 30%; bottom: 25%; width: 120px; opacity: .5; background: repeating-linear-gradient(180deg, transparent 0 9px, rgba(234, 242, 236, .7) 9px 11px, transparent 11px 22px); -webkit-mask-image: linear-gradient(90deg, transparent, #000); mask-image: linear-gradient(90deg, transparent, #000); }
 
@@ -190,11 +190,15 @@ section h2 { font-weight: 800; font-size: clamp(38px, 4.4vw, 64px); letter-spaci
 .veh-left { top: 44px; width: 160px; animation: roadLeft 6.5s linear infinite; }
 .veh-left .veh-speed { left: 100%; transform: scaleX(-1); }
 /* Auto: faces right, bottom lane. */
-.veh-right { top: 186px; width: 150px; animation: roadRight 9s linear -3s infinite; }
+.veh-right { top: 184px; width: 172px; animation: roadRight 9s linear -3s infinite; }
+.veh-right .veh-body { animation: none; }
 .veh-right .veh-speed { right: 100%; }
+.veh-right .wheel-spin { animation-direction: reverse; }
 
 @keyframes roadLeft { from { transform: translateX(calc(100vw + 60px)); } to { transform: translateX(-320px); } }
 @keyframes roadRight { from { transform: translateX(-320px); } to { transform: translateX(calc(100vw + 60px)); } }
+@keyframes wheel { to { transform: rotate(360deg); } }
+.wheel-spin { transform-box: fill-box; transform-origin: center; animation: wheel .45s linear infinite; }
 @keyframes suspension { from { transform: translateY(0); } to { transform: translateY(-2px); } }
 
 /* ---------- rides ---------- */

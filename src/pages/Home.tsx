@@ -2,8 +2,8 @@ import { useRef, type MouseEvent } from 'react';
 import { Link } from 'react-router-dom';
 import autoImg from '../assets/auto-3d.png';
 import bikeImg from '../assets/bike-3d.png';
-import autoSide from '../assets/auto-side.png';
 import bikeSide from '../assets/bike-side.png';
+import AutoSide from '../components/AutoSide';
 import PhoneDemo from '../components/PhoneDemo';
 import { LogoMark, StoreButtons } from '../components/Icons';
 import { useReveal } from '../components/useReveal';
@@ -137,7 +137,7 @@ export default function Home() {
         <div className="veh veh-right" aria-hidden="true">
           <span className="veh-shadow" />
           <span className="veh-speed" />
-          <img className="veh-body" src={autoSide} alt="" />
+          <AutoSide className="veh-body" />
         </div>
         <p>On the road now · Vijayawada</p>
       </section>
