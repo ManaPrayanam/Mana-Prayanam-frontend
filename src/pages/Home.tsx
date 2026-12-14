@@ -2,6 +2,8 @@ import { useRef, type MouseEvent } from 'react';
 import { Link } from 'react-router-dom';
 import autoImg from '../assets/auto-3d.png';
 import bikeImg from '../assets/bike-3d.png';
+import autoSide from '../assets/auto-side.png';
+import bikeSide from '../assets/bike-side.png';
 import PhoneDemo from '../components/PhoneDemo';
 import { LogoMark, StoreButtons } from '../components/Icons';
 import { useReveal } from '../components/useReveal';
@@ -124,9 +126,19 @@ export default function Home() {
       <section className="road" aria-label="Autos and bikes on the road">
         <div className="kerb kerb-top" aria-hidden="true" />
         <div className="kerb kerb-bottom" aria-hidden="true" />
-        <div className="lane" aria-hidden="true" />
-        <img className="drive-left" src={bikeImg} alt="" />
-        <img className="drive-right" src={autoImg} alt="" />
+        <div className="edge edge-top" aria-hidden="true" />
+        <div className="edge edge-bottom" aria-hidden="true" />
+        <div className="centre-line" aria-hidden="true" />
+        <div className="veh veh-left" aria-hidden="true">
+          <span className="veh-shadow" />
+          <span className="veh-speed" />
+          <img className="veh-body" src={bikeSide} alt="" />
+        </div>
+        <div className="veh veh-right" aria-hidden="true">
+          <span className="veh-shadow" />
+          <span className="veh-speed" />
+          <img className="veh-body" src={autoSide} alt="" />
+        </div>
         <p>On the road now · Vijayawada</p>
       </section>
 

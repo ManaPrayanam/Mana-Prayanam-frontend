@@ -39,9 +39,6 @@ section h2 { font-weight: 800; font-size: clamp(38px, 4.4vw, 64px); letter-spaci
 @keyframes pulse { 0% { transform: scale(.6); opacity: .6; } 100% { transform: scale(2.2); opacity: 0; } }
 @keyframes rise { from { opacity: 0; transform: translateY(40px) scale(.97); } to { opacity: 1; transform: none; } }
 @keyframes pop { from { opacity: 0; transform: translateY(-16px) scale(.9); } to { opacity: 1; transform: none; } }
-@keyframes driveR { from { transform: translateX(-40vw); } to { transform: translateX(120vw); } }
-@keyframes driveL { from { transform: translateX(120vw); } to { transform: translateX(-40vw); } }
-@keyframes lane { to { background-position: -160px 0; } }
 @keyframes spin { to { transform: rotate(360deg); } }
 @keyframes shine { 0%, 60% { left: -30%; } 100% { left: 120%; } }
 @keyframes swing { 0% { transform: perspective(1200px) rotateX(-80deg); opacity: 0; } 60% { transform: perspective(1200px) rotateX(14deg); opacity: 1; } 80% { transform: perspective(1200px) rotateX(-5deg); } 100% { transform: none; opacity: 1; } }
@@ -173,15 +170,32 @@ section h2 { font-weight: 800; font-size: clamp(38px, 4.4vw, 64px); letter-spaci
 .code-tiles span { width: 34px; height: 42px; border-radius: 9px; background: var(--gold); color: var(--ink); font-weight: 800; font-size: 20px; display: flex; align-items: center; justify-content: center; }
 
 /* ---------- road ---------- */
-.road { position: relative; height: 300px; background: #26332B; overflow: hidden; }
-.kerb { position: absolute; left: 0; right: 0; height: 10px; background: repeating-linear-gradient(90deg, var(--gold) 0 40px, var(--ink) 40px 80px); }
+/* Two lanes: the bike rides the top lane to the left, the auto the bottom lane to the right. */
+.road { position: relative; height: 340px; overflow: hidden; background: linear-gradient(180deg, #2A3830 0%, #26332B 50%, #2A3830 100%); }
+.kerb { position: absolute; left: 0; right: 0; height: 12px; background: repeating-linear-gradient(90deg, var(--gold) 0 40px, var(--ink) 40px 80px); }
 .kerb-top { top: 0; }
 .kerb-bottom { bottom: 0; }
-.lane { position: absolute; left: 0; right: 0; top: 146px; height: 8px; background-image: linear-gradient(90deg, #EAF2EC 0 80px, transparent 80px 160px); background-size: 160px 8px; animation: lane 1s linear infinite; opacity: .8; }
-.drive-left, .drive-right { position: absolute; left: 0; height: auto; filter: drop-shadow(0 14px 10px rgba(0, 0, 0, .45)); }
-.drive-left { top: 26px; width: 130px; animation: driveL 7s linear infinite; }
-.drive-right { top: 160px; width: 150px; animation: driveR 10s linear infinite; }
-.road p { position: absolute; right: var(--pad); bottom: 26px; color: #EAF2EC; font-weight: 800; font-size: 15px; letter-spacing: .12em; text-transform: uppercase; }
+.edge { position: absolute; left: 0; right: 0; height: 3px; background: rgba(234, 242, 236, .55); }
+.edge-top { top: 22px; }
+.edge-bottom { bottom: 22px; }
+.centre-line { position: absolute; left: 0; right: 0; top: 166px; height: 8px; background-image: linear-gradient(90deg, #EAF2EC 0 70px, transparent 70px 130px); background-size: 130px 8px; opacity: .85; }
+.road p { position: absolute; right: var(--pad); bottom: 34px; z-index: 1; color: #EAF2EC; font-weight: 800; font-size: 14px; letter-spacing: .14em; text-transform: uppercase; opacity: .45; }
+
+.veh { position: absolute; left: 0; z-index: 2; will-change: transform; }
+.veh-body { display: block; height: auto; animation: suspension .32s ease-in-out infinite alternate; }
+.veh-shadow { position: absolute; left: 8%; right: 8%; bottom: -6px; height: 14px; border-radius: 50%; background: rgba(0, 0, 0, .45); filter: blur(5px); }
+.veh-speed { position: absolute; top: 30%; bottom: 25%; width: 120px; opacity: .5; background: repeating-linear-gradient(180deg, transparent 0 9px, rgba(234, 242, 236, .7) 9px 11px, transparent 11px 22px); -webkit-mask-image: linear-gradient(90deg, transparent, #000); mask-image: linear-gradient(90deg, transparent, #000); }
+
+/* Bike: faces left, top lane, wheels on the lane. */
+.veh-left { top: 44px; width: 160px; animation: roadLeft 6.5s linear infinite; }
+.veh-left .veh-speed { left: 100%; transform: scaleX(-1); }
+/* Auto: faces right, bottom lane. */
+.veh-right { top: 186px; width: 150px; animation: roadRight 9s linear -3s infinite; }
+.veh-right .veh-speed { right: 100%; }
+
+@keyframes roadLeft { from { transform: translateX(calc(100vw + 60px)); } to { transform: translateX(-320px); } }
+@keyframes roadRight { from { transform: translateX(-320px); } to { transform: translateX(calc(100vw + 60px)); } }
+@keyframes suspension { from { transform: translateY(0); } to { transform: translateY(-2px); } }
 
 /* ---------- rides ---------- */
 .rides { padding: 140px var(--pad) 120px; }
