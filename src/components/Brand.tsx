@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
 import autoImg from '../assets/auto-brand.png';
-import logoMark from '../assets/logo-mark.png';
+import logoMark from '../assets/logo.png';
 
 const NAME = 'Mana Prayanam';
 const DRIVE_MS = 2600;

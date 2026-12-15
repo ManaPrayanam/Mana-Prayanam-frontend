@@ -96,11 +96,11 @@ section h2 { font-weight: 800; font-size: clamp(38px, 4.4vw, 64px); letter-spaci
 .brand { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-weight: 800; font-size: 22px; }
 .brand:hover { color: var(--ink); }
 .brand-name { display: inline-flex; align-items: center; gap: 10px; }
-.brand-logo { width: 48px; height: 48px; flex: none; padding: 5px; border-radius: 14px; background: #fff; box-shadow: 0 0 0 1px rgba(22, 36, 27, .08), 0 6px 14px -8px rgba(22, 36, 27, .45); object-fit: contain; }
+.brand-logo { width: 48px; height: 48px; flex: none; padding: 0; border-radius: 14px; background: #fff; box-shadow: 0 0 0 1px rgba(22, 36, 27, .08), 0 6px 14px -8px rgba(22, 36, 27, .45); object-fit: contain; }
 .brand-track { position: relative; display: inline-block; }
 .brand-text { display: inline-block; white-space: nowrap; font-weight: 800; font-size: 24px; line-height: 1.2; letter-spacing: -0.03em; color: var(--ink); }
 .brand-name-dark .brand-text { color: #fff; font-size: 20px; }
-.brand-name-dark .brand-logo { width: 38px; height: 38px; padding: 4px; border-radius: 11px; box-shadow: none; }
+.brand-name-dark .brand-logo { width: 38px; height: 38px; padding: 0; border-radius: 11px; box-shadow: none; }
 .brand-letter { display: inline-block; opacity: 0; transform: translateY(4px) scale(.7); animation: letterIn .25s cubic-bezier(.2, .9, .3, 1.3) forwards; }
 /* The auto's wheels sit on the text baseline (--base is measured in Brand.tsx). */
 .brand-auto { position: absolute; left: 0; bottom: var(--base, 4px); width: 44px; height: auto; pointer-events: none; transform: translateX(-100%); animation: brandDrive var(--drive) linear forwards, brandFade .45s ease-out var(--drive) forwards; }
